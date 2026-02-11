@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moodlet🎀</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { height:100vh; overflow:hidden; display:flex; justify-content:center; align-items:center; font-family: Arial, sans-serif; animation: bgShift 30s infinite alternate ease-in-out; transition: background 0.5s ease; position: relative; color: #444; }
+
+  @keyframes bgShift {
+    0%{background:#fdeff9;}12%{background:#fff6cc;}24%{background:#e8f0ff;}36%{background:#f3e8ff;}48%{background:#ecfff4;}60%{background:#ffe6e6;}72%{background:#fff0e1;}84%{background:#e9f7ff;}100%{background:#fff4e6;}
+  }
+
+  .bubbles { position:absolute;width:100%;height:100%;z-index:0;pointer-events:none; }
+  .bubble { position:absolute;bottom:-200px;border-radius:50%;opacity:0.9;animation:float 15s infinite linear; }
+  .bubble:nth-child(1){ width:180px;height:180px;left:5%;background:#ffd6e8; }
+  .bubble:nth-child(2){ width:120px;height:120px;left:18%;background:#d7e3ff;animation-duration:13s; }
+  .bubble:nth-child(3){ width:220px;height:220px;left:35%;background:#e6ffe6;animation-duration:17s; }
+  .bubble:nth-child(4){ width:100px;height:100px;left:50%;background:#fff1cc;animation-duration:12s; }
+  .bubble:nth-child(5){ width:160px;height:160px;left:65%;background:#f3dcff;animation-duration:14s; }
+  .bubble:nth-child(6){ width:90px;height:90px;left:75%;background:#dff7ff;animation-duration:11s; }
+  .bubble:nth-child(7){ width:140px;height:140px;left:85%;background:#ffe9d6;animation-duration:16s; }
+  .bubble:nth-child(8){ width:70px;height:70px;left:95%;background:#e7ddff;animation-duration:10s; }
+  @keyframes float { from {transform:translateY(0);} to {transform:translateY(-140vh);} }
+
+  .section { position:absolute; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; flex-direction:column; z-index:1; transition: opacity 0.5s ease; }
+  .hidden { opacity:0; pointer-events:none; }
+
+  /* Welcome Section */
+  .welcome h1 { font-family: Cormorant Garamond, "Times New Roman", serif; font-size: 6rem; font-weight:700; color:#444; text-align:center; }
+  .welcome .subtitle { margin-top:22px; font-family:"Times New Roman", serif; font-size:1.5rem; color:#666; text-align:center; }
+  .welcome .btn { margin-top:40px; padding:18px 55px; font-size:1.4rem; border:none; border-radius:60px; background:#b9b0ff; color:white; cursor:pointer; box-shadow:0 14px 35px rgba(0,0,0,0.18); transition: background 0.3s ease, transform 0.3s ease; }
+  .welcome .btn:hover { background:#ffb3d9; transform:translateY(-4px) scale(1.05); }
+
+  /* Mood Section */
+  .mood-section h2 { font-family: "Times New Roman", serif; font-size:2.5rem; margin-bottom:40px; color:#444; text-align:center; }
+  .mood-grid { display:grid; grid-template-columns:auto auto; column-gap:80px; row-gap:30px; justify-content:center; margin-bottom:50px; }
+  .mood { display:flex; align-items:center; gap:18px; font-size:2.5rem; cursor:pointer; color:#444; }
+  .mood input { display:none; }
+  .check { width:22px; height:22px; border-radius:6px; border:2px solid #aaa; display:flex; align-items:center; justify-content:center; transition:all 0.25s ease; }
+  .check::after { content:""; width:10px; height:10px; background:#b9b0ff; border-radius:3px; opacity:0; transition:opacity 0.2s ease; }
+  .mood input:checked + .check::after { opacity:1; }
+  .mood:hover .check { border-color:#b9b0ff; }
+  .label { font-size:1.2rem; }
+  .cta-btn { padding:18px 55px; font-size:1.4rem; border:none; border-radius:50px; cursor:pointer; background:linear-gradient(135deg,#ffb3d9,#b9b0ff,#aeefff); color:white; box-shadow:0 15px 35px rgba(0,0,0,0.18); transition:transform 0.3s ease, box-shadow 0.3s ease; }
+  .cta-btn:hover { transform:translateY(-4px) scale(1.05); box-shadow:0 18px 45px rgba(0,0,0,0.22); }
+
+  /* Options Section */
+  .options-section .container { position: relative; background: rgba(255,255,255,0.85); padding: 60px 80px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); max-width: 500px; width: 90%; text-align: center; z-index: 1; }
+  .options-section h1 { font-family:'Times New Roman',serif; font-weight:700; font-size:2rem; margin-bottom:10px; }
+  .option-btn { display:block; width:100%; padding:12px 20px; margin-bottom:15px; font-size:1.2rem; font-weight:600; border-radius:12px; border:none; cursor:pointer; background:linear-gradient(135deg,#b9b0ff,#aeefff); color:white; box-shadow:0 8px 20px rgba(0,0,0,0.12); transition:background 0.3s ease, transform 0.25s ease; }
+  .option-btn:hover { background:linear-gradient(135deg,#ffb3d9,#b9b0ff); transform:translateY(-3px) scale(1.03); }
+
+  /* Content Boxes */
+  .content-box{ background: rgba(255,255,255,0.92); padding:45px 55px; border-radius:36px; text-align:center; box-shadow:0 18px 40px rgba(0,0,0,.15); border:2px solid rgba(180,170,255,.4); width:92%; max-width:620px; z-index: 2; position: relative; }
+  .content-box h2{ margin-bottom:20px; font-size:2rem; }
+  .content-box p{ font-size:1.2rem; margin-bottom:30px; color:#444; line-height:1.5; }
+  .content-box button{ padding:13px 38px; margin:5px; font-size:1.05rem; border:none; border-radius:50px; cursor:pointer; background:linear-gradient(135deg,#ffb3d9,#b9b0ff); color:white; box-shadow:0 12px 30px rgba(0,0,0,.18); transition: transform 0.2s ease; }
+  .content-box button:hover{ transform: translateY(-2px) scale(1.03); }
+  .back-btn { background: linear-gradient(135deg,#aeefff,#b9b0ff) !important; color:#444 !important; }
+
+  /* Time Capsule specific styles */
+  .capsule-title{ font-family:"Times New Roman",serif; font-size:clamp(2.2rem,4vw,3.4rem); color:#444; margin-bottom:10px; }
+  .capsule-sub{ font-size:1.2rem; color:#666; margin-bottom:35px; }
+  textarea{ width:100%; height:110px; padding:16px; border-radius:26px; border:2px solid #ddd; font-size:1rem; resize:none; outline:none; }
+  textarea:focus{border-color:#b9b0ff;}
+  input[type="date"]{ margin:18px 0 26px; padding:8px 14px; border-radius:10px; border:1px solid #ccc; }
+  .status{ margin-top:18px; font-size:1rem; color:#555; }
+</style>
+</head>
+<body>
+
+<div class="bubbles">
+  <div class="bubble"></div><div class="bubble (108 chars) ..."></div>
+</div>
+
+<div class="section welcome" id="welcome-section">
+  <h1>Hey! Welcome</h1>
+  <div class="subtitle">This moment holds you</div>
+  <div style="display:flex; gap:15px;">
+    <button class="btn" id="start-btn">Let’s go! ⭐</button>
+    <button class="btn" id="to-capsule-btn" style="background:#ffb3d9;">Time Capsule ⏳</button>
+  </div>
+</div>
+
+<div class="section mood-section hidden" id="mood-section">
+  <h2>How are you feeling right now?</h2>
+  <div class="mood-grid">
+    <label class="mood"><input type="radio" name="mood" value="happy"><span class="check"></span> 😊 <span class="label">Happy</span></label>
+    <label class="mood"><input type="radio" name="mood" value="sad"><span class="check"></span> 😢 <span class="label">Sad</span></label>
+    <label class="mood"><input type="radio" name="mood" value="angry"><span class="check"></span> 😡 <span class="label">Angry</span></label>
+    <label class="mood"><input type="radio" name="mood" value="anxious"><span class="check"></span> 😰 <span class="label">Anxious</span></label>
+    <label class="mood"><input type="radio" name="mood" value="confused"><span class="check"></span> 😕 <span class="label">Confused</span></label>
+    <label class="mood"><input type="radio" name="mood" value="depressed"><span class="check"></span> 😔 <span class="label">Depressed</span></label>
+  </div>
+  <button class="cta-btn" id="match-btn">match my mood ✨</button>
+</div>
+
+<div class="section options-section hidden" id="options-section">
+  <div class="container">
+    <h1 id="options-title"></h1>
+    <p>Pick something fun for this moment</p>
+    <div id="options-buttons"></div>
+    <button id="back-to-mood" class="back-btn">⬅️ Back</button>
+    <button id="next-to-capsule" class="back-btn" style="background:#ffb3d9 !important; margin-top:10px; width:100%; border-radius:12px;">Go to Time Capsule ➡️</button>
+  </div>
+</div>
+
+<div class="section hidden" id="capsule-section">
+  <div class="content-box">
+    <h1 class="capsule-title">Come back anytime! 🌸</h1>
+    <div class="capsule-sub">a soft place to land</div>
+    <h2>Time Capsule ⏳</h2>
+    <textarea id="note" placeholder="a note for the future you"></textarea>
+    <br>
+    <input type="date" id="openDate">
+    <br>
+    <button onclick="saveCapsule()">Save 💌</button>
+    <button onclick="openCapsule()">View ✨</button>
+    <button class="back-btn" id="capsule-home">Home 🏠</button>
+    <div class="status" id="statusText"></div>
+  </div>
+</div>
+
+<div class="section hidden" id="jokes-section"><div class="content-box"><h2>😂 Joke Time</h2><p id="joke-text"></p><button id="next-joke">Next ➡️</button><button class="back-btn back-to-options">⬅️ Back</button></div></div>
+<div class="section hidden" id="trivia-section"><div class="content-box"><h2>😄 Happy Trivia</h2><p id="trivia-text"></p><button id="next-trivia">Next ➡️</button><button class="back-btn back-to-options">⬅️ Back</button></div></div>
+<div class="section hidden" id="funfacts-section"><div class="content-box"><h2>🌟 Fun Facts</h2><p id="fact-text"></p><button id="next-fact">Next ➡️</button><button class="back-btn back-to-options">⬅️ Back</button></div></div>
+<div class="section hidden" id="affirm-section"><div class="content-box"><h2>🌸 Gentle Affirmations</h2><p id="affirm-text"></p><button id="next-affirm">Next ➡️</button><button class="back-btn back-to-options">⬅️ Back</button></div></div>
+<div class="section hidden" id="tips-section"><div class="content-box"><h2>🌿 Gentle Daily Reminders</h2><p id="habit-text"></p><button id="next-tip">Next ➡️</button><button class="back-btn back-to-options">⬅️ Back</button></div></div>
+<div class="section hidden" id="activities-section"><div class="content-box"><h2>✨ Mini Activities</h2><p id="activity-text"></p><button id="next-activity">Next ➡️</button><button class="back-btn back-to-options">⬅️ Back</button></div></div>
+
+<script>
+ const jokes = ["How many lips does a flower have? 🌷<br><b>Tu-lips.</b>", "How does a squid go into battle? 🦑<br><b>Well armed.</b>", "What do you call a shoe made out of a banana? 🍌<br><b>A slipper.</b>", "Why couldn’t the toilet paper cross the road?<br><b>It got stuck in a crack.</b>", "Why was the sand wet? 🏖️<br><b>Because the sea weed.</b>", "How did the barber win the race? ✂️<br><b>He knew a short cut.</b>"];
+ const trivia = ["Which fruit is nicknamed the “happy fruit”? 🍌<br><b>Banana</b>", "Which animal is famous for smiling? 🐬<br><b>Dolphin</b>", "What color boosts happiness instantly? 🌞<br><b>Yellow</b>", "Which activity releases endorphins? 😂<br><b>Laughing</b>", "What sound makes most people feel happy? 🎵<br><b>Music</b>", "Which flower is often linked with joy? 🌻<br><b>Sunflower</b>", "Eating which food can improve mood? 🍫<br><b>Chocolate</b>", "Which emoji represents ultimate happiness? 😄<br><b>😄</b>", "Dancing releases which happy hormone? 💃<br><b>Dopamine</b>", "Which weather makes most people cheerful? ☀️<br><b>Sunny</b>"];
+ const facts = ["Do octopuses really have three hearts?<br><b>Yes!</b>", "Are we seeing stars in real time?<br><b>No.</b>", "Is there an immortal jellyfish?<br><b>Yes!</b>", "Can the brain produce electricity?<br><b>Yes!</b>", "Are bananas radioactive?<br><b>Yes!</b>", "Why can we smell rain?<br><b>Petrichor.</b>", "Does the human body glow?<br><b>Yes!</b>", "Are atoms solid?<br><b>No.</b>"];
+ const affirmations = ["I am enough just as I am.", "I choose to focus on what I can control.", "I allow myself to feel and grow.", "Today, I will be kind to myself.", "I embrace my emotions without judgment.", "I trust the process of life.", "I am capable of amazing things.", "I am grateful for this moment."];
+ const habits = ["Wake up earlier", "Get sunlight", "Move your body", "Eat regular meals", "Drink water", "No notifications morning", "Make your bed", "Limit doom-scrolling", "Listen to music", "Take breaks"];
+ const activities = ["Watch a movie", "Read a book", "Bake something", "Draw", "Paint", "Write a story", "Dance", "Origami", "Journal", "Photography", "Walk"];
+
+ let indices = { joke:0, trivia:0, fact:0, affirm:0, habit:0, activity:0 };
+
+ function show(id){ 
+   document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden')); 
+   document.getElementById(id).classList.remove('hidden'); 
+ }
+
+ document.getElementById('start-btn').onclick = () => show('mood-section');
+ document.getElementById('to-capsule-btn').onclick = () => show('capsule-section');
+ document.getElementById('next-to-capsule').onclick = () => show('capsule-section');
+ document.getElementById('capsule-home').onclick = () => show('welcome-section');
+ document.getElementById('back-to-mood').onclick = () => show('mood-section');
+ document.querySelectorAll('.back-to-options').forEach(b => b.onclick = () => show('options-section'));
+
+ function cycle(type, textId, array){
+    document.getElementById(textId).innerHTML = array[indices[type]];
+    indices[type] = (indices[type]+1)%array.length;
+ }
+
+ document.getElementById('next-joke').onclick = () => cycle('joke', 'joke-text', jokes);
+ document.getElementById('next-trivia').onclick = () => cycle('trivia', 'trivia-text', trivia);
+ document.getElementById('next-fact').onclick = () => cycle('fact', 'fact-text', facts);
+ document.getElementById('next-affirm').onclick = () => cycle('affirm', 'affirm-text', affirmations);
+ document.getElementById('next-tip').onclick = () => cycle('habit', 'habit-text', habits);
+ document.getElementById('next-activity').onclick = () => cycle('activity', 'activity-text', activities);
+
+ document.getElementById('match-btn').onclick = () => {
+   const sel = document.querySelector('input[name="mood"]:checked');
+   if(!sel) return alert('Select a mood!');
+   const mood = sel.value;
+   show('options-section');
+   document.getElementById('options-title').innerText = `You seem ${mood} 🌟`;
+   const container = document.getElementById('options-buttons');
+   container.innerHTML = '';
+
+   const map = {
+     happy:['🎭 Jokes','✨ Mini Activities','❓ Trivia'],
+     sad:['📖 Tips','🎭 Jokes','🧩 Fun Facts'],
+     angry:['✨ Mini Activities','📖 Tips','🎭 Jokes'],
+     anxious:['📖 Tips','💌 Affirmation','✨ Mini Activities'],
+     confused:['❓ Trivia','🧩 Fun Facts','📖 Tips'],
+     depressed:['🧩 Fun Facts','✨ Mini Activities','💌 Affirmation']
+   };
+
+   map[mood].forEach(opt => {
+     const btn = document.createElement('button');
+     btn.className = 'option-btn';
+     btn.innerText = opt;
+     btn.onclick = () => {
+       if(opt.includes('Jokes')){ show('jokes-section'); cycle('joke', 'joke-text', jokes); }
+       else if(opt.includes('Trivia')){ show('trivia-section'); cycle('trivia', 'trivia-text', trivia); }
+       else if(opt.includes('Facts')){ show('funfacts-section'); cycle('fact', 'fact-text', facts); }
+       else if(opt.includes('Affirmation')){ show('affirm-section'); cycle('affirm', 'affirm-text', affirmations); }
+       else if(opt.includes('Tips')){ show('tips-section'); cycle('habit', 'habit-text', habits); }
+       else if(opt.includes('Activities')){ show('activities-section'); cycle('activity', 'activity-text', activities); }
+     };
+     container.appendChild(btn);
+   });
+ };
+
+ function saveCapsule(){
+  const note = document.getElementById("note").value.trim();
+  const date = document.getElementById("openDate").value;
+  if(!note){ document.getElementById("statusText").innerText = "write something first 🎐"; return; }
+  localStorage.setItem("capsuleNote", note);
+  localStorage.setItem("capsuleDate", date || "");
+  document.getElementById("statusText").innerText = "saved safely for the right moment 🌙";
+ }
+
+ function openCapsule(){
+  const note = localStorage.getItem("capsuleNote");
+  const date = localStorage.getItem("capsuleDate");
+  if(!note){ document.getElementById("statusText").innerText = "nothing here yet 🌱"; return; }
+  if(!date){ document.getElementById("note").value = note; document.getElementById("statusText").innerText = "welcome back 🤍"; return; }
+  const today = new Date().setHours(0,0,0,0);
+  const openDay = new Date(date).setHours(0,0,0,0);
+  if(today < openDay) document.getElementById("statusText").innerText = "not yet… give it time ⏳";
+  else { document.getElementById("note").value = note; document.getElementById("statusText").innerText = "welcome back 🤍"; }
+ }
+</script>
+</body>
+</html>
